@@ -320,17 +320,17 @@
 // console.log(account.balance)//undefined
 
 //this keyword
-const user={
-    name: "Haritha",
-    normalFunction:function func(){
-        console.log(this.name);
-    },
-    arrowFunction: ()=>{
-        console.log(this.name)
-    }
-}
-user.normalFunction() //Haritha
-user.arrowFunction() //undefined
+// const user={
+//     name: "Haritha",
+//     normalFunction:function func(){
+//         console.log(this.name);
+//     },
+//     arrowFunction: ()=>{
+//         console.log(this.name)
+//     }
+// }
+// user.normalFunction() //Haritha
+// user.arrowFunction() //undefined
 
 
 // function greet(){
@@ -339,6 +339,306 @@ user.arrowFunction() //undefined
 // greet() // in strict mode it is undefined
 // in non strict mode it is window object
 
+// const user={
+//     name: "Asish",
+//     greet: function(){
+//         return ()=>{
+//             console.log(this.name)
+//         }
+//     }
+// }
+// console.log("Hi Haritha")
+// const result=user.greet(); //stores the result of returned function
+// result() //prints Asish
+
+// const user ={
+//     name:"Kadali",
+//     greet:()=>{
+//         return function(){
+//             console.log(this.name);
+//         }
+//     }
+// }
+// const result=user.greet();
+// result() //undefined
+
+// const user={
+//     name: "Kanakam",
+//     greet: function(){
+//         console.log(this.name);
+//     }
+// }
+// user.greet()// Kanakam
+// const res=user.greet;
+// res()//undefined
+
+// const user={
+//     name: "Kanakam",
+//     greet: ()=>{
+//         console.log(this.name);
+//     }
+// }
+// user.greet()// undefined
+// const res=user.greet;
+// res()//undefined
+
+//call
+// const user={
+//     name: "Kanakam",
+//     greet: function(){
+//         console.log(this.name);
+//     }
+// }
+// user.greet()// Kanakam
+// const res=user.greet;
+// res.call(user)//Kanakam
+//another refers to the test function.
+//.call(person) tells JavaScript that this should refer to the person object.
+
+// const user={
+//     name: "Kanakam",
+//     greet: ()=>{
+//         console.log(this.name);
+//     }
+// }
+// user.greet()// undefined
+// const res=user.greet;
+// res.call(user)//undefined
+
+// const user={
+//     name: "Kanakam",
+//     greet: function(){
+//         console.log(this.name);
+//     }
+// }
+// user.greet()// Kanakam
+// const res=user.greet.bind(user);
+// res()//Kanakam
+
+// const user={
+//     name: "Kanakam",
+//     greet: ()=>{
+//         console.log(this.name);
+//     }
+// }
+// user.greet()// undefined
+// const res=user.greet.bind(user);
+// res.call(user)//undefined
+
+// const person={
+//     name: "Haritha",
+//     greet: function(){
+//         const arrowFunc=(obj)=>{
+//             console.log(obj.name)
+//             //obj.name → Narendra (because we passed the object as an argument).
+//             console.log(this.name)
+//             //this.name → Haritha (because the arrow function inherits this from the regular greet() method).
+//         }
+//         arrowFunc({name: "Narendra"})
+//     },
+//     // sayHi: function(){
+//     //     return greet()//reference error
+//     // }
+// }
+// person.greet()//Narendra Haritha
 
 
+// const person={
+//     name:"Nagasai",
+//     greet:function(){
+//         console.log(this.name)//Nagasai
+//         const another=function(){
+//             console.log(this.name)//undefined
+//         }
+//         another()
+//     }
+// }
+// person.greet(); //Nagasai undefined
 
+// const person={
+//     name:"Manohar",
+//     greet:function(){
+//         name:"Narendra"
+//         console.log(this.name)//Manohar
+//         const another=function(){
+//             console.log(this.name)//undefined
+//         }
+//         another()
+//     }
+// }
+// person.greet(); //Nagasai undefined
+
+// const person={
+//     name:"Manohar",
+//     greet:function(){
+//         name="Narendra"
+//         console.log(this.name)//Manohar Because person.greet() is called using the person object.
+//         const another=function(){
+//             console.log(this.name)//Narendra In a typical non-strict browser script, this creates or updates the global window.name property.
+//         }
+//         another()
+//     }
+// }
+// person.greet(); //
+
+// const person={
+//     name:"Narendra",
+//     greet:function(){
+//         const arrowFunc=()=>{
+//             console.log(this.name)
+//         }
+//         return arrowFunc
+//     }
+// }
+// const result=person.greet(); //now it contains arrowFunc
+// const newPerson={
+//     name: "Haritha"
+// }
+// result.call(newPerson)//only prints narendra. It tries to change this to newPerson.
+//arrow functions don't allow .call() to override their lexical this.
+
+// const person={
+//     name:"Haritha",
+//     greet: function(){
+//         const arrowFunc=()=>{
+//             console.log(this.name)//
+//         }
+//         const regularFunc=function(){
+//             console.log(this.name)//
+//         }
+//         arrowFunc();//Haritha
+//         regularFunc.call({name: "Narendra"})//Narendra
+//         regularFunc({name: "Narendra"})//undefined
+        
+        
+//     }
+// }
+// person.greet()
+
+//closures
+// function outer(){
+//     const value=30
+//     function inner(){
+//         console.log(value)
+//     }
+//     inner();
+// }
+// outer();//30
+//This is called lexical scoping.
+
+// function user(){
+//     let name="Haritha"
+//     function  nameofUser(){
+//         console.log(name);
+//     }
+//     return nameofUser
+// }
+// const res=user();
+// res()//Haritha
+//This is called a closure.
+
+// function outer(){
+//     let count=0;
+//     function inner(){
+//         count++;
+//         console.log(count);
+//     }
+//     return inner
+// }
+// const res=outer()
+// res()//1
+// res()//2
+// res()//3
+//Important: Even though outer() has finished executing, the inner function remembers the count variable through its closure.
+//A closure doesn't create a new copy of the variable every time the function executes.
+//It remembers the same variable and its updated value.
+
+// function outer(){
+//     let count=10;
+//     return function inner(){
+//         let count=20;
+//         count++;
+//         console.log(count)
+//     }
+// }
+// const res=outer();
+// res();//21
+// res();//21
+// res();//21
+//The outer count is 10, but notice something important: the inner function declares another variable with the same name.
+
+// function outer(){
+//     let count=10;
+//     function inner(){
+//         count=20;
+//         count++;
+//         console.log(count)
+//     }
+//     return inner
+// }
+// const res=outer()
+// res()//21
+// res()//21
+// res()//21
+//Here, we are NOT creating a new variable.
+//We are updating the existing outer count variable.
+//Every time the function executes, we reset it to 20, increment it, and print 21.
+
+// function outer(){
+//     let count=0;
+//     function inner(){
+//         count++;
+//         console.log(count)
+//     }
+//     return inner;
+// }
+// const res1=outer();
+// const res2=outer();
+// res1()//1
+// res1()//2
+// res2()//1
+// res1()//3
+// res2()//2
+
+//setTimout with closures
+// function outer(){
+//     let count=10;
+//     setTimeout(function(){
+//         console.log(count)
+//     }, 2000) //for 0 0r 1000 or 2000 etc. it will be same
+//     count=20
+// }
+// outer()//20
+// This schedules the callback to execute after approximately 2 seconds.
+// Important: The callback remembers the count variable through closure. It doesn't take a snapshot of its current value.
+
+// function test(){
+//     for(var i=1; i<=3;i++){
+//         setTimeout(()=>{ //either arrow or regular function. It is same output
+//             console.log(i)
+//         }, 2000)
+//     }
+// }
+// test()// 4 4 4
+// var is function-scoped, not block-scoped.
+// That means all three callback functions share the same i variable.
+
+// function test(){
+//     for(let i=1; i<=3;i++){
+//         setTimeout(()=>{ //either arrow or regular function. It is same output
+//             console.log(i)
+//         }, 0)
+//     }
+// }
+// test()// 1 2 3
+
+function outer(){
+    for(var i=1;i<=3;i++){
+        (function(j){
+            setTimeout(function(){
+                console.log(j)
+            }, 3000)
+        })(i)
+    }
+}
+outer()//1 2 3
