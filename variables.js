@@ -632,13 +632,18 @@
 // }
 // test()// 1 2 3
 
-function outer(){
-    for(var i=1;i<=3;i++){
-        (function(j){
-            setTimeout(function(){
-                console.log(j)
-            }, 3000)
-        })(i)
-    }
-}
-outer()//1 2 3
+// function outer(){
+//     for(var i=1;i<=3;i++){
+//         (function(j){
+//             setTimeout(function(){
+//                 console.log(j)
+//             }, 3000)
+//         })(i)
+//     }
+// }
+// outer()//1 2 3
+// IIFE is a function that executes immediately after it is created.
+// The IIFE executes immediately and schedules the callback.
+// The callback remembers j = 1 through closure.
+//Before let was introduced, developers used IIFEs to create a separate function scope for each loop iteration. By passing the current value of i as an argument, each IIFE creates its own variable j, which is remembered by the callback through closure.
+
