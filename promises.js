@@ -3,7 +3,7 @@
 //     resolve("Failure")
 // })
 // promise.then((result)=>{
-//     console.log(result) //Success
+//     console.log(result) //Failure
 // })
 
 // const promise=new Promise((resolve, reject)=>{
@@ -52,7 +52,7 @@
 //     console.log("Promise")
 // }); //.then() callback is scheduled in the microtask queue.
 // console.log("End")
-// //Output: Start End timeout function Promise
+// //Output: Start End Promise timeout function
 //After synchronous execution finishes:
 //1. JavaScript processes the microtask queue first.
 //2. Then it processes the next eligible task, such as the setTimeout callback.
@@ -412,9 +412,12 @@
 // const p2 = Promise.reject("B");
 // const p3 = Promise.resolve("C");
 
-// Promise.race([p1, p2, p3])
-//     .then((result) => console.log("Then:", result))
-//     .catch((error) => console.log("Catch:", error));
+// // Promise.race([p1, p2, p3])
+// //     .then((result) => console.log("Then:", result)) //Then A
+// //     .catch((error) => console.log("Catch:", error));
+// Promise.race([p2, p1, p3])
+//     .then((result) => console.log("Then:", result)) 
+//     .catch((error) => console.log("Catch:", error)); //Catch: B
 //     //A An important detail: when multiple Promises are already settled, their reactions are scheduled in the order they are iterated.
 
 // const p1 = Promise.reject("Error A");

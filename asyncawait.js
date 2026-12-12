@@ -5,6 +5,7 @@
 // greet().then(value=>{
 //     console.log(value) //Hello Haritha
 // }) //Even though we return a normal string, JavaScript automatically wraps it in a fulfilled Promise.
+
 // async makes a function return a Promise.
 // If you return a normal value, it becomes a fulfilled Promise.
 // If you throw an error inside an async function, its returned Promise becomes rejected.
@@ -37,9 +38,9 @@
 // }
 // greet()
 // console.log("Hello") //Hello 50
-// Step 1: test() is called.
+// Step 1: greet() is called.
 // Step 2: Promise.resolve(50) creates an already fulfilled Promise.
-// Step 3: await pauses the execution of the test() function and schedules its continuation as a microtask.
+// Step 3: await pauses the execution of the greet() function and schedules its continuation as a microtask.
 // Step 4: JavaScript continues executing the synchronous code outside the async function.
 // Remember:
 // - await pauses the async function, not the entire JavaScript program.
@@ -467,7 +468,7 @@
 // }
 // console.log("Start")
 // test()
-// console.log("End") //Start A End B Failed
+// console.log("End") //Start A End B Failed D
 
 //Sequential Execution
 // async function test(){

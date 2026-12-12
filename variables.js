@@ -3,12 +3,12 @@
 // console.log(a);//10
 // a=100;
 // console.log(a);//100
-// //console.log(b);
+// console.log(b); //ReferenceError: Cannot access 'b' before initialization
 // let b=20;
 // console.log(b);//20
 // b=200;
 // console.log(b);//200
-// //console.log(c);
+// //console.log(c); //ReferenceError: Cannot access 'c' before initialization
 // const c=30;
 // console.log(c);//30
 // // c=300; //TypeError: Assignment to constant variable.
@@ -25,13 +25,13 @@
            //f=600 TypeError: Assignment to constant variable.
 //         const f=600; //variable shadowing
 //         console.log(d);//400
-//         console.log(e);
-//         console.log(f);
+//         console.log(e); //500
+//         console.log(f); //600
 //     }
 //     console.log(d);//40
-//     console.log(e);
-//     console.log(f);
-//     greet();//400
+//     console.log(e); //50
+//     console.log(f);//60
+//     greet();
 // }
     
 // practice()
@@ -43,8 +43,8 @@
 //     const c1=30; 
 // }
 // console.log(a1); //10
-// console.log(b1); //ReferenceError: b1 is not defined
-// console.log(c);
+// //console.log(b1); //ReferenceError: b1 is not defined
+// console.log(c); //ReferenceError: c is not defined
 
 // let b2=30;
 // console.log(b2);//30
@@ -70,15 +70,17 @@
 // }
 // console.log(b3);//30
 
-//type coercion
+//typeof is an operator used to identify the data type of a value
 // console.log(typeof null); //object
 // console.log(typeof undefined); //undefined
 // console.log(typeof []); //object
 // console.log(typeof {}); //object
 // console.log(typeof function(){}); //function
 // //console.log(typeof function); //SyntaxError: Unexpected token ')'
+// //console.log(typeof function()) //SyntaxError: Unexpected token ')'
 // console.log(typeof NaN); //number
 
+//type coercion
 // console.log("5"+2)//52
 // console.log("5"-2)//3
 // console.log("5"*2)//10
@@ -94,11 +96,11 @@
 // console.log(undefined+1)//NaN
 // console.log("10"-"5"+"2")//52
 // console.log("10"+"5"-"2")//103
-//console.log(5+2+"3")//73
+// console.log(5+2+"3")//73
 
 //primitive types vs reference types
 // let data=20;
-// let data1=data;
+// let data1=data; //When you assign a primitive value to another variable, its value is copied.
 // console.log(data+ " "+data1);//20 20
 // data1=30;
 // console.log(data+ " "+data1); // 20 30
@@ -113,6 +115,23 @@
 // user.name="Haritha"
 // console.log(user);// { name: 'Haritha', age: 24}
 // console.log(user1);// { name: 'Haritha', age: 24}
+//Since user and user1 refer to the same object, accessing either variable gives you the updated value
+
+//Modifying the existing object
+// let obj1 = { value: 10 };
+// function changeObject(obj2) {
+//     obj2.value = 50;
+// }
+// changeObject(obj1);
+// console.log(obj1); // { value: 50 }
+
+// Reassigning the function parameter
+// let obj1 = { value: 10 };
+// function changeObject(obj2) {
+//     obj2 = { value: 50 };
+// }
+// changeObject(obj1);
+// console.log(obj1); // { value: 10 }
 
 // let arr=[1, 2, 3];
 // let arr1=arr;
@@ -125,7 +144,8 @@
 // let obj1={value: 10};
 // let obj2={value: 10};
 // console.log(obj1==obj2); //false
-// console.log(obj1===obj2); //false
+// console.log(obj1===obj2); //false 
+//Both objects contain { value: 10 }.But they are two separate objects.
 // objects are compared based on their reference (identity), not their content.
 
 // console.log(10=="10"); //true
@@ -156,8 +176,8 @@
 // console.log(10 || 0) // 10
 // console.log(!10) // false
 // console.log(!0) // true
-// //&& It checks all three because each value is truthy, and returns the last value.
-// // || JavaScript finds first value is truthy, so it stops checking the remaining values. it returns first value
+// && It checks all three because each value is truthy, and returns the last value.
+// || JavaScript finds first value is truthy, so it stops checking the remaining values. it returns first value
 // console.log(!"Hello");                 // false
 // console.log(!"");                      // true
 // console.log(100 && 200 && 300);        // 300
@@ -174,25 +194,28 @@
 // //Function Expressions
 // console.log(func)// undefined
 // //func() //TypeError: func is not a function
+//Named Function Expression. A function expression with a specific function name.
 // var func=function sayHello(){
 //     console.log("Hello")
-//     sayHello(); // Allowed inside the function. if we call now func() outside it executes infinite times eventually gives stackoverflow error
+//     //sayHello(); // Allowed inside the function. if we call now func(). it executes infinite times eventually gives stackoverflow error.
+//     //you have sayHello() inside the function. This creates recursion because the function calls itself repeatedly.
 // }
-// func()
 // func()// Hello
 // sayHello() //ReferenceError: sayHello is not defined
 //sayHello is the function's internal name. Since this is a named function expression, its name is accessible only inside the function itself.
 
 //Outside the function, sayHello is not defined.
 // //console.log(func()) //Hello undefined
+//if a function doesn't explicitly return anything, it automatically returns undefined.
 
+//Anonymous Function Expression. A function expression without a function name.
 // var func2=function(){
 //  console.log("Haritha")
 //  //return true; //true
 // }
 // func2(); //Haritha
 // console.log(func2()) //Haritha undefined
-// //return true; //true console.log(func2()) //Haritha true
+// //return true; //true console.log(func2()) //Haritha true ->it returns true because we added return true statement inside func2
 
 //Arrow Functions
 // const add =function(a, b){
@@ -209,7 +232,7 @@
 // const sayHi=()=> "HI";
 // console.log(sayHi()) //HI
 
-// console.log(typeof xyz); // "undefined"
+// console.log(typeof xyz); // undefined
 // console.log(xyz);        // ReferenceError
 
 // var testing=10;
@@ -241,7 +264,7 @@
 //         console.log(count);
 //     }
 // }
-// let result=counter();
+// let result=counter(); //Even though the outer function has finished executing, the inner function remembers the variables from its outer function.
 // result(); //1
 // result(); //2
 // result(); //3
@@ -255,7 +278,7 @@
 //     }
 // }
 // let a=counter();
-// let b=counter();
+// let b=counter(); //Because every time you call counter(), JavaScript creates a new execution context and a new count variable.
 // console.log(a()); //1
 // console.log(a()); //2
 // console.log(b());//1
@@ -349,6 +372,7 @@
 // }
 // console.log("Hi Haritha")
 // const result=user.greet(); //stores the result of returned function
+//The arrow function doesn't create its own this.Instead, it remembers this from its surrounding function, which is greet().
 // result() //prints Asish
 
 // const user ={
@@ -403,7 +427,7 @@
 // }
 // user.greet()// undefined
 // const res=user.greet;
-// res.call(user)//undefined
+// res.call(user)//undefined //call not work for arrow function
 
 // const user={
 //     name: "Kanakam",
@@ -458,15 +482,54 @@
 // const person={
 //     name:"Manohar",
 //     greet:function(){
-//         name:"Narendra"
+//         name:"Narendra" //It is a JavaScript label followed by an expression. It doesn't modify person.name
 //         console.log(this.name)//Manohar
 //         const another=function(){
 //             console.log(this.name)//undefined
 //         }
-//         another()
+//         another() //You call it independently using another().Therefore, it doesn't inherit this from greet().
 //     }
 // }
-// person.greet(); //Nagasai undefined
+// person.greet(); //Manohar undefined
+
+// const person={
+//     name:"Manohar",
+//     greet:function(){
+//         this.name="Narendra"
+//         console.log(this.name)//Narendra
+//         const another=function(){
+//             console.log(this.name)//undefined
+//         }
+//         another() 
+//     }
+// }
+// person.greet(); //Narendra undefined
+
+// const person={
+//     name:"Manohar",
+//     greet:function(){
+//         this.name="Narendra"
+//         console.log(this.name)//Narendra
+//         const another=()=>{
+//             console.log(this.name)//Narendra
+//         }
+//         another() 
+//     }
+// }
+// person.greet();
+
+// const person={
+//     name:"Manohar",
+//     greet:function(){
+//         name: "Narendra"
+//         console.log(this.name)//Manohar
+//         const another=()=>{
+//             console.log(this.name)//Manohar
+//         }
+//         another() 
+//     }
+// }
+// person.greet();
 
 // const person={
 //     name:"Manohar",
@@ -479,7 +542,7 @@
 //         another()
 //     }
 // }
-// person.greet(); //
+// person.greet(); //Narendra Manohar
 
 // const person={
 //     name:"Narendra",
@@ -508,7 +571,7 @@
 //         }
 //         arrowFunc();//Haritha
 //         regularFunc.call({name: "Narendra"})//Narendra
-//         regularFunc({name: "Narendra"})//undefined
+//         regularFunc({name: "Narendra"})//undefined //But passing an object as an argument does NOT automatically make it the value of this
         
         
 //     }

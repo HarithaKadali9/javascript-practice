@@ -35,16 +35,17 @@
 
 // var obj1={age: 25}
 // var obj2=obj1
-// //var obj3=[...obj1]
+// //var obj4=[...obj1] //TypeError: obj1 is not iterable
+// var obj3={...obj1} //TypeError: obj1 is not iterable
 // obj2.age=30
 // console.log(obj1.age) //30
 // console.log(obj2.age) //30
-// //console.log(obj3.age) //25
-// //obj2={age: 40}
-// //obj3={age: 40}
-// console.log(obj1.age)
-// console.log(obj2.age)
-// //console.log(obj3.age)
+// console.log(obj3.age) //25
+// obj2={age: 40}
+// obj3={age: 40}
+// console.log(obj1.age) //30
+// console.log(obj2.age) //40
+// console.log(obj3.age) //40
 
 //allowing changing objects property even declared with const. But when trying to replace entirely it is gettinfg typeError.
 //It will not get this error when using var or let
@@ -52,9 +53,9 @@
 // It does not freeze the object.
 // Multiple variables can reference the same object.
 
-const user1={name: "Haritha"}
-const user2={...user1}
-user2.name="Narendra" //Only the second object is updated.
-console.log(user1.name)
-console.log(user2.name)
+// const user1={name: "Haritha"}
+// const user2={...user1}
+// user2.name="Narendra" //Only the second object is updated.
+// console.log(user1.name) //Haritha
+// console.log(user2.name) //Narendra
 //spread copies the properties into a new object.

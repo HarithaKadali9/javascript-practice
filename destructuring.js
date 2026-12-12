@@ -34,7 +34,8 @@
 // const { name: userName, age}=user
 // console.log(userName)
 // console.log(age)
-// console.log(name) //Haritha
+// console.log(name) 
+// //Haritha
 // 24
 // ReferenceError: name is not defined
 
